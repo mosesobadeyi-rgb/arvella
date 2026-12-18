@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-forest: #1B3B2B;
+  --color-forest-light: #27533D;
+  --color-cream: #FAF7F2;
+  --color-sand: #F2ECE1;
+  --color-amber-warm: #C26D2D;
+  --color-ink: #1F2421;
+  --color-muted: #55605A;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-serif);
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ditherDrift {
+  0% {
+    background-position: 0 0, 3px 3px;
+    opacity: 0.22;
+  }
+  50% {
+    background-position: 6px 3px, 9px 6px;
+    opacity: 0.36;
+  }
+  100% {
+    background-position: 0 0, 3px 3px;
+    opacity: 0.22;
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 4s linear infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 3s ease-in-out infinite;
+}
+
+.animate-dither {
+  background-image:
+    radial-gradient(rgba(250, 247, 242, 0.45) 1px, transparent 1px),
+    radial-gradient(rgba(140, 168, 96, 0.45) 1px, transparent 1px);
+  background-size: 6px 6px, 6px 6px;
+  background-position: 0 0, 3px 3px;
+  animation: ditherDrift 6s ease-in-out infinite;
+}
+
+@keyframes gridTileShimmer {
+  0% {
+    opacity: 0.15;
+    transform: translateY(-6px);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translateY(6px);
+  }
+}
+
+.animate-grid-tile {
+  animation: gridTileShimmer 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: opacity, transform;
+}
+
+/* Apple Liquid Left-to-Right CTA Sweep */
+.btn-liquid-primary,
+.btn-liquid-outline,
+.btn-liquid-light {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-liquid-primary > *,
+.btn-liquid-outline > *,
+.btn-liquid-light > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-liquid-primary::before,
+.btn-liquid-outline::before,
+.btn-liquid-light::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 115%;
+  height: 120%;
+  z-index: -1;
+  border-top-right-radius: 50% 100%;
+  border-bottom-right-radius: 50% 100%;
+  transform: translateX(-105%);
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-liquid-primary::before {
+  background-color: #4E6733;
+}
+
+.btn-liquid-outline::before {
+  background-color: #1F2421;
+}
+
+.btn-liquid-light::before {
+  background-color: #4E6733;
+}
+
+.btn-liquid-primary:hover::before,
+.btn-liquid-primary:focus-visible::before,
+.btn-liquid-outline:hover::before,
+.btn-liquid-outline:focus-visible::before,
+.btn-liquid-light:hover::before,
+.btn-liquid-light:focus-visible::before {
+  transform: translateX(0%);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.btn-liquid-outline:hover,
+.btn-liquid-outline:focus-visible {
+  color: #FAF7F2 !important;
+  border-color: #1F2421 !important;
+}
+
+.btn-liquid-light:hover,
+.btn-liquid-light:focus-visible {
+  color: #FAF7F2 !important;
+}
+
+.btn-liquid-primary:active,
+.btn-liquid-outline:active,
+.btn-liquid-light:active {
+  transform: scale(0.96);
+}
+
+/* Card Liquid Left-to-Right Active Color Sweep */
+.card-liquid-fill {
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 115%;
+  height: 120%;
+  z-index: 0;
+  pointer-events: none;
+  border-top-right-radius: 45% 100%;
+  border-bottom-right-radius: 45% 100%;
+  transform: translateX(-105%);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-liquid-fill.is-active {
+  transform: translateX(0%);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash-flow,
+  .animate-float-slow,
+  .animate-pulse-soft,
+  .animate-dither,
+  .animate-grid-tile {
+    animation: none;
+  }
+  .btn-liquid-primary::before,
+  .btn-liquid-outline::before,
+  .btn-liquid-light::before {
+    transition: none;
+  }
+}
